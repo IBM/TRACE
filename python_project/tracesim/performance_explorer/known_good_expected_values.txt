@@ -1,0 +1,72 @@
+Known-good fixture: known_good_performance.yaml
+
+Run:
+  python performance_explorer.py --data_yaml known_good_performance.yaml
+
+Manual setup for exact summary numbers:
+  The GUI's default visible x-axis can include Matplotlib padding. To check exact
+  values, Shift-click the start of any 0-10 activity bar and Ctrl-click the end
+  of any 0-10 activity bar. This sets the summary window to exactly [0, 10] ns.
+
+Expected summary for exact [0, 10] ns window:
+  End latency: 10.000 nS
+  Average energy: 31.000000 nJ
+  Total energy: 310.000000 nJ
+  Average power: 31000.000000 mW
+
+Energy accounting over [0, 10] ns:
+  compute.alu:    (static 1 + dynamic 4) * 10 ns = 50 nJ
+  compute.vector: (static 2 + dynamic 3) * 10 ns = 50 nJ
+  memory.sram:    (always static 2 + dynamic 8) * 10 ns = 100 nJ
+  memory.dram:    (dynamic 10) * 5 ns = 50 nJ
+  io.link:        (always static 5) * 10 ns = 50 nJ
+  io.sensor:      (static 1 + dynamic 1) * 5 ns = 10 nJ
+  Total: 310 nJ
+
+Default pie chart for exact [0, 10] ns window:
+  compute: 100 nJ, 32.3%
+  memory: 150 nJ, 48.4%
+  io:      60 nJ, 19.4%
+
+After clicking compute in the default pie:
+  alu:    50 nJ, 16.1%
+  vector: 50 nJ, 16.1%
+  memory: 150 nJ, 48.4%
+  io:     60 nJ, 19.4%
+
+After resetting to the default pie, then clicking memory:
+  compute: 100 nJ, 32.3%
+  sram:    100 nJ, 32.3%
+  dram:     50 nJ, 16.1%
+  io:       60 nJ, 19.4%
+
+After resetting to the default pie, then clicking io:
+  compute: 100 nJ, 32.3%
+  memory:  150 nJ, 48.4%
+  link:     50 nJ, 16.1%
+  sensor:   10 nJ, 3.2%
+
+Instantaneous pie check at t=2 ns:
+  compute: 10 nJ, 28.6%
+    alu: 5 nJ, 14.3%
+    vector: 5 nJ, 14.3%
+  memory: 20 nJ, 57.1%
+    sram: 10 nJ, 28.6%
+    dram: 10 nJ, 28.6%
+  io: 5 nJ, 14.3%
+    link: 5 nJ, 14.3%
+
+Instantaneous pie check at t=7 ns:
+  compute: 10 nJ, 37.0%
+    alu: 5 nJ, 18.5%
+    vector: 5 nJ, 18.5%
+  memory: 10 nJ, 37.0%
+    sram: 10 nJ, 37.0%
+  io: 7 nJ, 25.9%
+    link: 5 nJ, 18.5%
+    sensor: 2 nJ, 7.4%
+
+Notes:
+  The pie chart displays percentages to one decimal place and values with
+  Matplotlib's compact .3g formatting, so 100 nJ appears as "100" and 32.258%
+  appears as "32.3%".

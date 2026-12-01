@@ -19,29 +19,31 @@ TRACE transforms PyTorch models into hardware-executable job graphs through a se
 
 ### Installation
 
-1. **Prerequisites**: Install VSCode and GCC (clang is temporarily not supported)
+1. **Prerequisites**: Install mamba (or conda), git, and GCC with C++20 support. The build needs network access: Boost 1.86.0 is downloaded by CPM at build time. VSCode is only needed for the debugging setup below.
 
 2. **Clone and Build**:
 
 ```bash
-git clone --recursive git@github.com:IBM/TRACE.git
-cd trace
+git clone --recursive https://github.com/IBM/TRACE.git
+cd TRACE
 
 # Recommended: Use mamba environment
 mamba env create --name trace_env python=3.13 cmake=3.27 gxx=13.3.0 ninja clang-format
+mamba activate trace_env
 
-# Optional but highly recommended: Install torch 2.9.1 according to your specific system
+# Optional but highly recommended: Install torch 2.15.0 according to your specific system
 # See: https://pytorch.org/get-started/previous-versions/
 # Example for CUDA 12.8:
-python3 -m pip install torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+python3 -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu128
 
 # Install dependencies and build
 pip install -r requirements.txt
+# Patches torch.fx.subgraph_rewriter (known upstream bug); requires torch to be installed
 bash scripts/apply_patches.sh
 pre-commit install
-python3 -m pip install -e . --no-build-isolation # optional to debug build outout, --verbose
 
-# Alternative: build with custom isomorphisms/transformations
+# Build with the isomorphisms/transformations in transformations/ (optional: add --verbose to debug the build output).
+# CMake creates symlinks to these sources inside src/cpp/layer_job_graph/iso_trans/; do not commit them.
 python3 -m pip install -e . --no-build-isolation --config-settings=override=cmake.options.EXTERNAL_ISO_TRANS_SOURCES=$PWD/transformations
 
 ```
@@ -56,8 +58,8 @@ python examples/MLP/compile_model.py
 
 ```python
 import torch
-from trace.torch_compile_backend.compile_options import CompileOptions
-from trace.ops.torch_fx_patterns import MMPattern, AddMMPatternSplit
+from tracesim.torch_compile_backend.compile_options import CompileOptions
+from tracesim.ops.torch_fx_patterns import MMPattern, AddMMPatternSplit
 
 # Load your model
 model = MyModel()
@@ -157,6 +159,8 @@ Performance Metrics (latency, energy, utilization)
 Create a YAML file describing your target hardware architecture:
 
 ```yaml
+use_system_defaults: True
+
 implementations:
   add:
     - aten::add
@@ -187,6 +191,14 @@ interconnects:
     base_latency: 30
 
 nodes:
+  alu_unit:
+    ops:
+      - alu_add
+
+  tile_unit:
+    ops:
+      - tile_vmm
+
   system:
     vertices:
       (0,0): alu_unit
@@ -200,6 +212,10 @@ See [Hardware Specification](docs/guides/hardware_specification.md) for details.
 Define PyTorch-level transformations:
 
 ```python
+import torch
+from tracesim.ops.utils import BasePattern
+
+
 class MMPattern(BasePattern):
     @staticmethod
     def pattern_to_match(x, y):
@@ -222,7 +238,7 @@ Define the GHL transformation pipeline in YAML:
     return: mapping_d
 
 - apply_transformation:
-    import: trace.trace_bindings
+    import: tracesim.trace_bindings
     arguments:
       - layer_job_graph
       - "lower_layers_to_jobs"
@@ -236,7 +252,7 @@ Define the GHL transformation pipeline in YAML:
       - options
 
 - apply_transformation:
-    import: trace.trace_bindings
+    import: tracesim.trace_bindings
     arguments:
       - layer_job_graph
       - "insert_transfer_jobs"
@@ -246,8 +262,8 @@ Define the GHL transformation pipeline in YAML:
 Select transformations in CompileOptions:
 
 ```python
-from TRACE.torch_compile_backend.compile_options import CompileOptions
-from TRACE.ops.torch_fx_patterns import (
+from tracesim.torch_compile_backend.compile_options import CompileOptions
+from tracesim.ops.torch_fx_patterns import (
     MMPattern,           # Convert mm(x, transpose(y)) to dense_layer(x, y)
     AddMMPatternSplit,   # Split addmm into separate operations
     LayerNorm,           # Replace layer norm with single op
@@ -284,7 +300,7 @@ options = CompileOptions(
     performance_logging=True
 )
 
-compiled_model = torch.compile(model, backend="TRACE", options=options)
+compiled_model = torch.compile(model, backend="trace", options=options)
 output = compiled_model(input_tensor)
 ```
 
@@ -293,7 +309,7 @@ output = compiled_model(input_tensor)
 Visualize performance metrics:
 
 ```bash
-python -m TRACE.yaml_parser.performance_explorer performance.yaml plot_options.yaml .
+python python_project/tracesim/performance_explorer/performance_explorer.py --data_yaml performance.yaml --config_yaml plot_options.yaml --output .
 ```
 
 This generates:
@@ -337,26 +353,6 @@ TRACE will pause after generating mapping/placement files, allowing manual editi
 
 ## Development
 
-### Debugging
-
-1. Install the [Python C++ Debugger extension](https://marketplace.visualstudio.com/items?itemName=benjamin-simmonds.pythoncpp-debug)
-
-2. Add to `.vscode/launch.json`:
-
-```json
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Debug Model",
-            "type": "pythoncpp",
-            "request": "launch",
-            "pythonLaunchName": "Python: Current File",
-            "cppAttachName": "(lldb) Attach"
-        }
-    ]
-}
-```
 
 ### Code Formatting
 
@@ -364,8 +360,8 @@ TRACE will pause after generating mapping/placement files, allowing manual editi
 # Python
 black python_project
 
-# C++
-./clang-format-all.sh src/cpp
+# C++ (clang-format hook from .pre-commit-config.yaml; style in src/cpp/.clang-format)
+pre-commit run clang-format --all-files
 ```
 
 ## Important Notes
@@ -385,11 +381,30 @@ Each example includes:
 - System YAML configuration
 - Transformation pipeline YAML
 - Compilation script
-- Performance analysis utilities
+- Plot options YAML for the performance explorer (Llama only)
 
 ## License
 
-[License information to be added]
+TRACE is licensed under the [Apache License 2.0](./LICENSE). Per [CONTRIBUTING.md](CONTRIBUTING.md), every source file must include an Apache-2.0 license header, preferably in SPDX format (`SPDX-License-Identifier: Apache-2.0`).
+
+### Third-party software
+
+TRACE builds against the following third-party software, which is distributed under its own license:
+
+| Component | License |
+|---|---|
+| [pybind11](https://github.com/pybind/pybind11) (`external/pybind11`) | BSD-3-Clause |
+| [pybind11_log](https://github.com/tanghaibao/pybind11_log) (`external/pybind11_log`) | BSD-3-Clause |
+| [spdlog](https://github.com/gabime/spdlog) (`external/spdlog`) | MIT |
+| [magic_enum](https://github.com/Neargye/magic_enum) (`external/magic_enum`) | MIT |
+| [cereal](https://github.com/USCiLab/cereal) (`external/cereal`) | BSD-3-Clause |
+| [nlohmann/json](https://github.com/nlohmann/json) (`external/json`) | MIT |
+| [yaml-cpp](https://github.com/jbeder/yaml-cpp) (`external/yaml-cpp`) | MIT |
+| [graph-hook-library](https://github.com/IBM/graph-hook-library) (`external/graph-hook-library`) | MIT |
+| [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) (`cmake/CPM.cmake`) | MIT |
+| [Boost](https://www.boost.org/) 1.86.0 (downloaded by CPM at build time) | Boost Software License 1.0 |
+
+See the `LICENSE` file of each submodule under `external/` for the full license text.
 
 ## Support
 

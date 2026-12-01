@@ -1,0 +1,95 @@
+[build-system]
+requires = [
+    "torch==2.15.0",
+    "numpy",
+    "ninja",
+    "scikit-build",
+    "black",
+    "pre-commit",
+    "pydot",
+    "rich",
+    "pytest",
+    "pandas",
+    "graphviz",
+    "pydot",
+    "cairosvg",
+    "tiktoken",
+    "loguru",
+    "omegaconf",
+    "tqdm",
+    "ortools",
+    "cmake==3.27.4",
+    "py-build-cmake",
+    "pybind11-stubgen"
+]
+build-backend = "py_build_cmake.build"
+
+[project]
+name = "tracesim"
+version = "0.1.0"
+description = "Simulated Deep Learning Analog-In Memory Computing Inference"
+authors = [{ name = "IBM" }]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+
+[tool.py-build-cmake.sdist]
+include = [
+    "README.md",
+    "CMakeLists.txt",
+    "cmake",
+    "src/cpp",
+    "python_project",
+]
+
+[tool.py-build-cmake.module]
+name = "tracesim"
+directory = "python_project"
+
+[tool.py-build-cmake.cmake]
+minimum_version = "3.16"
+source_path = "."
+build_type = "Release"
+generator = "Ninja"
+args = [
+    "-DDO_DEBUG=ON",
+]
+
+[tool.py-build-cmake.stubgen]
+modules = ["tracesim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "fast: Fast unit and regression tests suitable for pre-commit (<5-10s)",
+    "slow: Slower model or full pipeline tests (Llama, CI)",
+    "e2e: End-to-end compilation and scheduling tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.black]
+line-length = 100
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | _skbuild
+  | buck-out
+  | build
+  | dist
+  | external
+)/
+'''
+[tool.ruff.lint]
+exclude = ["external"]
+ignore = ["E203", "E266", "E501", "F403", "E741", "E402", "C901", "C420"]
+# max-line-length = 100
+# max-complexity = 18
+select = ["B", "C", "E", "F", "W", "B9"]
