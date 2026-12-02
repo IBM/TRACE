@@ -18,3 +18,11 @@ repos:
     hooks:
       - id: clang-format
         exclude: ^external/
+  - repo: local
+    hooks:
+      - id: pytest-fast
+        name: pytest (fast regression tests)
+        entry: mamba run -n trace_env pytest -m "fast"
+        language: system
+        pass_filenames: false
+        always_run: true

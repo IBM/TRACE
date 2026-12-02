@@ -33,8 +33,8 @@ mamba activate trace_env
 
 # Optional but highly recommended: Install torch 2.15.0 according to your specific system
 # See: https://pytorch.org/get-started/previous-versions/
-# Example for CUDA 12.8:
-python3 -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu128
+# Example for CUDA 13.2:
+python3 -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cu132
 
 # Install dependencies and build
 pip install -r requirements.txt
