@@ -552,7 +552,7 @@ class Job;
  *
  * @note This class is primarily used as a base for Op. The inheritance from
  *       ResourceNode may be reconsidered in future refactoring since Ops are
- *       no longer part of the system graph structure.
+ *       not part of the system graph structure.
  *
  * @see Op
  * @see ResourceNode

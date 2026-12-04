@@ -43,7 +43,7 @@ bash scripts/apply_patches.sh
 pre-commit install
 
 # Build with the isomorphisms/transformations in transformations/ (optional: add --verbose to debug the build output).
-# CMake creates symlinks to these sources inside src/cpp/layer_job_graph/iso_trans/; do not commit them.
+# CMake creates symlinks to these sources inside src/cpp/layer_job_graph/iso_trans/. The linked folder will be explored recursively.
 python3 -m pip install -e . --no-build-isolation --config-settings=override=cmake.options.EXTERNAL_ISO_TRANS_SOURCES=$PWD/transformations
 
 ```
@@ -381,7 +381,6 @@ Each example includes:
 - System YAML configuration
 - Transformation pipeline YAML
 - Compilation script
-- Plot options YAML for the performance explorer (Llama only)
 
 ## License
 

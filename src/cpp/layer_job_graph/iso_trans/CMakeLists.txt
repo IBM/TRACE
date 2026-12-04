@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+# The "isomorphisms" and "transformations" directories of EXTERNAL_ISO_TRANS_SOURCES may contain
+# subdirectories (e.g. common/); their .cpp and .h files are linked at the same relative path.
 set(EXTERNAL_ISO_TRANS_SOURCES "" CACHE PATH "External transformations and isomorphisms")
 message("EXTERNAL_ISO_TRANS_SOURCES ${EXTERNAL_ISO_TRANS_SOURCES}")
 
@@ -10,39 +12,29 @@ set(ISO_TRANS_PATHS
     "${CMAKE_CURRENT_SOURCE_DIR}/transformations/*.cpp"
 )
 if(EXTERNAL_ISO_TRANS_SOURCES)
-    file(GLOB EXTERNAL_ISOMORPHISMS CONFIGURE_DEPENDS
-        "${EXTERNAL_ISO_TRANS_SOURCES}/isomorphisms/*.cpp"
-    )
-    file(GLOB EXTERNAL_TRANSFORMATIONS CONFIGURE_DEPENDS
-        "${EXTERNAL_ISO_TRANS_SOURCES}/transformations/*.cpp"
-    )
+    if(NOT IS_DIRECTORY "${EXTERNAL_ISO_TRANS_SOURCES}")
+        message(FATAL_ERROR "EXTERNAL_ISO_TRANS_SOURCES is not a directory: ${EXTERNAL_ISO_TRANS_SOURCES}")
+    endif()
+    foreach(kind IN ITEMS isomorphisms transformations)
+        file(GLOB_RECURSE external_files CONFIGURE_DEPENDS
+            RELATIVE "${EXTERNAL_ISO_TRANS_SOURCES}/${kind}"
+            "${EXTERNAL_ISO_TRANS_SOURCES}/${kind}/*.cpp"
+            "${EXTERNAL_ISO_TRANS_SOURCES}/${kind}/*.h"
+        )
+        foreach(rel IN LISTS external_files)
+            set(src "${EXTERNAL_ISO_TRANS_SOURCES}/${kind}/${rel}")
+            set(dst "${CMAKE_CURRENT_SOURCE_DIR}/${kind}/${rel}")
+            get_filename_component(dst_dir "${dst}" DIRECTORY)
+            file(MAKE_DIRECTORY "${dst_dir}")
+            execute_process(
+                COMMAND ${CMAKE_COMMAND} -E create_symlink
+                "${src}"
+                "${dst}"
+            )
+            list(APPEND LINKED_CPP_FILES "${dst}")
+        endforeach()
+    endforeach()
 endif()
-
-foreach(src IN LISTS EXTERNAL_ISOMORPHISMS)
-    get_filename_component(name "${src}" NAME)
-    message("src ${src}")
-    set(dst "${CMAKE_CURRENT_SOURCE_DIR}/isomorphisms/${name}")
-    message("dst ${dst}")
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E create_symlink
-        "${src}"
-        "${dst}"
-    )
-
-    list(APPEND LINKED_CPP_FILES "${dst}")
-endforeach()
-
-
-foreach(src IN LISTS EXTERNAL_TRANSFORMATIONS)
-    get_filename_component(name "${src}" NAME)
-    set(dst "${CMAKE_CURRENT_SOURCE_DIR}/transformations/${name}")
-    execute_process(
-        COMMAND ${CMAKE_COMMAND} -E create_symlink
-        "${src}"
-        "${dst}"
-    )
-    list(APPEND LINKED_CPP_FILES "${dst}")
-endforeach()
 
 file(GLOB_RECURSE ISO_TRANS_SOURCES CONFIGURE_DEPENDS ${ISO_TRANS_PATHS})
 add_library(

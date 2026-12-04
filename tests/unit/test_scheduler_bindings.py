@@ -8,10 +8,9 @@ BareBonesScheduler, ConflictAwareScheduler, SchedulingEdgesScheduler.
 
 Tests cover:
 - Each scheduler produces a valid (non-empty, positive makespan) schedule on MLP.
-  # TODO(H-TREE-DECOUPLE): needs H-tree scheduling edges (insert_scheduling_edges_htree is excluded from TRACE)
-  Note: SchedulingEdgesScheduler requires H-tree-specific scheduling edges and
-  will abort on a plain MLP graph — it is only tested for direct API surface here.
 - Direct API: instantiation, schedule(), reset_scheduling_states() on a compiled graph.
+- SchedulingEdgesScheduler: instantiation and reset_scheduling_states() only (see
+  test_scheduling_edges_scheduler_instantiation).
 """
 
 import os
@@ -165,10 +164,10 @@ def test_scheduler_direct_api(scheduler_cls_name, mlp_work_dir, tmp_path):
 @pytest.mark.fast
 def test_scheduling_edges_scheduler_instantiation(mlp_work_dir, tmp_path):
     """
-    # TODO(H-TREE-DECOUPLE): needs H-tree scheduling edges (insert_scheduling_edges_htree is excluded from TRACE)
-    SchedulingEdgesScheduler requires H-tree scheduling edges to produce a
-    valid schedule, so we only verify instantiation and that reset_scheduling_states()
-    runs without error on the MLP graph.
+    Construct SchedulingEdgesScheduler on a compiled MLP job graph and call
+    reset_scheduling_states(). schedule() is not called here: this scheduler is designed for graphs
+    with ATOMIC/SYNCHRONOUS scheduling edges (for example the Llama example pipeline), and scheduling
+    an MLP graph with it is not covered by this test.
     """
     callable_graph = _compile_mlp_and_get_graph(mlp_work_dir, tmp_path)
     base_graph = callable_graph.graph.get_base_graph_by_reference()

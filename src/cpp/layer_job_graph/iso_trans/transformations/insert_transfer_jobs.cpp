@@ -255,7 +255,9 @@ struct InsertTransfersHelper {
  * that don't require separate hardware resources. They can be traversed when tracing paths
  * between compute jobs to insert transfers.
  *
- * @note This list is fragile and regularly modified to meet the needs of the current study.
+ * @note The list is fixed in the source. A virtual op that is not listed ends the path search for its branch (no
+ *       transfer is inserted through it and a debug message is logged), so ops that appear between placed jobs must be
+ *       added here.
  */
 static const std::set<std::string> virtual_ops{
     "aten::slice.Tensor",       "aten::slice",        "aten::reshape",          "aten::transpose", "aten::_to_copy",

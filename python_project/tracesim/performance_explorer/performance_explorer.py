@@ -2,10 +2,10 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""Compatibility wrapper for the modular performance explorer package.
+"""Command-line wrapper for the modular performance explorer package.
 
-This script preserves the original `python performance_explorer.py ...` command
-while the implementation lives in :mod:`perfexp`.
+Running `python performance_explorer.py ...` calls :func:`perfexp.cli.main`;
+the implementation lives in :mod:`perfexp`.
 """
 
 from perfexp.cli import main

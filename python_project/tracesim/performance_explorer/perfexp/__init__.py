@@ -4,8 +4,8 @@
 
 """Modular implementation of the TRACE performance explorer.
 
-The package exposes :func:`main` for compatibility with the original monolithic
-script while keeping implementation details in focused submodules.
+The package exposes :func:`main`, the command-line entry point, and keeps the
+implementation in focused submodules.
 """
 
 from .cli import main
