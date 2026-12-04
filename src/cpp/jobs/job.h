@@ -146,8 +146,11 @@ class TransferJob : public Job {
         resource_nodes_(resource_nodes) {}
 
   std::shared_ptr<BaseNode> clone() override {
-    return std::make_shared<TransferJob>(-1, mapping(), width(), interconnect_resources_, resource_nodes_, tensorSizes(), startTime(),
-                                         endTime());
+    auto cloned_job = std::make_shared<TransferJob>(-1, mapping(), width(), interconnect_resources_, resource_nodes_, tensorSizes(),
+                                                    startTime(), endTime());
+    for (const auto& [name, arg] : inputArguments())
+      cloned_job->inputArgument(name, false) = arg;
+    return cloned_job;
   }
 
   /**

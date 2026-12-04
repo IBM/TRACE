@@ -23,9 +23,13 @@ tests/
 │   ├── test_graph_construction.py
 │   ├── test_system_bindings.py
 │   ├── test_scheduler_bindings.py
-│   └── test_performance_logger.py
+│   ├── test_performance_logger.py
+│   ├── test_insert_attention_kv_dependencies.py
+│   ├── test_insert_transfer_params.py
+│   └── test_transfer_job_clone.py
 └── e2e/                             # End-to-end compilation and scheduling regression tests
     ├── test_mlp_scheduling.py
+    ├── test_llama_regression.py
     ├── test_compile_options_variations.py
     └── golden_records/
 ```
@@ -43,6 +47,9 @@ These tests target pybind11-exposed C++ functionality directly, without going th
 | `test_system_bindings.py` | `Coordinate2D`, `Op`, `InterconnectEdge`, `StatefulResourceNode`, system YAML load, enums | `fast` |
 | `test_scheduler_bindings.py` | `BareBonesScheduler`, `ConflictAwareScheduler`, `SchedulingEdgesScheduler` (API + schedule validity) | `fast` |
 | `test_performance_logger.py` | `PerformanceLogger.run()` output YAML structure | `slow` |
+| `test_insert_attention_kv_dependencies.py` | `insert_attention_kv_dependencies` transformation (error on missing K/V edges, edges added on a valid graph) | `fast` |
+| `test_insert_transfer_params.py` | `insert_transfer_params` transformation (`mat2`/`L`/`residual` copied to transfers, error cases, re-run) | `fast` |
+| `test_transfer_job_clone.py` | `TransferJob.clone()` keeps the input arguments of the transfer | `fast` |
 
 ### Running Unit Tests
 
@@ -76,7 +83,27 @@ mamba run -n trace_env pytest
 ```bash
 mamba run -n trace_env pytest tests/e2e/test_mlp_scheduling.py
 mamba run -n trace_env pytest tests/e2e/test_compile_options_variations.py
+mamba run -n trace_env pytest -m "slow and e2e" tests/e2e/test_llama_regression.py
 ```
+
+### Llama Regression Test
+
+`tests/e2e/test_llama_regression.py` runs `examples/Llama/compile_model.py` (Llama 3.1 8B, two
+layers) for three batch size / prefill configurations and compares each result with a golden
+record. The Hugging Face repository `meta-llama/Meta-Llama-3.1-8B` is gated: the test needs its
+configuration and tokenizer (no weights) in the local Hugging Face cache, and is skipped otherwise.
+See the module docstring for how to make them available.
+
+The test also checks the makespan of each configuration:
+
+| Batch size | Prefill tokens | Golden record | Expected makespan (cycles) |
+|---|---|---|---|
+| 1 | 1 | `llama_8b_b1_t1_performance.yaml` | 27,582 |
+| 1 | 16384 | `llama_8b_b1_t16384_performance.yaml` | 49,525 |
+| 2 | 1 | `llama_8b_b2_t1_performance.yaml` | 28,982 |
+
+Update the expected makespans in the test together with the golden records after an intentional
+scheduling change.
 
 ## Golden Performance Records & Regression Detection
 
@@ -93,4 +120,5 @@ When code changes intentionally optimize or modify scheduling outputs:
 
 ```bash
 UPDATE_GOLDEN=1 mamba run -n trace_env pytest tests/e2e/test_mlp_scheduling.py
+UPDATE_GOLDEN=1 mamba run -n trace_env pytest tests/e2e/test_llama_regression.py
 ```

@@ -7,10 +7,26 @@
 This module keeps argument parsing and orchestration separate from plotting and
 energy calculations.
 
-Example:
-    Generating outputs from a performance YAML file::
+All inputs are passed as option flags (there are no positional arguments):
 
-        python performance_explorer.py known_good_performance.yaml "" /tmp/perfexp
+- ``--data_yaml``: performance data YAML file (default: ``performance.yaml``).
+- ``--config_yaml``: optional plot options YAML file (ordering, renaming and
+  exclusion of the plotted elements); no rules are applied if omitted.
+- ``--output``: optional output folder. If given, the timeline, summed energy and
+  gated static energy SVG plots and the energy CSV are written there as
+  ``<data_yaml stem>_elements.svg``, ``<stem>_summed_energy.svg``,
+  ``<stem>_gated_static.svg`` and ``<stem>_energy.csv``. The folder is created if
+  needed. If omitted, no files are written.
+
+In both cases the interactive energy explorer GUI is opened afterwards.
+
+Example:
+    Generating outputs from a performance YAML file, run from the
+    ``performance_explorer`` directory::
+
+        python performance_explorer.py --data_yaml known_good_performance.yaml --output /tmp/perfexp
+
+    Add ``--config_yaml <plot_options.yaml>`` to apply plot options.
 """
 
 import argparse

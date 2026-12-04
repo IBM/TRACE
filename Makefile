@@ -1,4 +1,4 @@
-MODEL_PATH ?= examples/BERT
+MODEL_PATH ?= examples/MLP
 MODEL ?= compile_model
 
 all: run_trace

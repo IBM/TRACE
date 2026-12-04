@@ -41,6 +41,13 @@
     generate_graphs: "debug/transfer_inserted"
 - apply_transformation:
     import: tracesim.trace_bindings
+    logging: "Splitting sym dim..."
+    arguments:
+      - layer_job_graph
+      - "split_sym_dim"
+    generate_graphs: "debug/layers_split_sym_dim"
+- apply_transformation:
+    import: tracesim.trace_bindings
     logging: "Inserting attention K/V dependencies..."
     arguments:
       - layer_job_graph
@@ -55,10 +62,3 @@
       - input_interconnects: [p2p_in]
       - output_interconnects: [p2p_out]
     generate_graphs: "debug/insert_transfer_params"
-# - apply_transformation:
-#     import: tracesim.trace_bindings
-#     logging: "Splitting sym dim..."
-#     arguments:
-#       - layer_job_graph
-#       - "split_sym_dim"
-#     generate_graphs: "debug/layers_split_sym_dim"

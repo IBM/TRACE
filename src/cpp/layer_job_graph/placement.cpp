@@ -70,9 +70,6 @@ std::vector<SystemVertex> get_min_hop_path(SystemVertex source, SystemVertex tar
   path.push_back(source);
 
   std::ranges::reverse(path);
-  if (path.size() < 3) {
-    spdlog::error("What is the situation in which the path between two resources would be less than 3?");
-  }
   return path;
 }
 
