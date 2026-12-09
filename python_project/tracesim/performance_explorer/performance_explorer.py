@@ -10,6 +10,5 @@ the implementation lives in :mod:`perfexp`.
 
 from perfexp.cli import main
 
-
 if __name__ == "__main__":
     main()

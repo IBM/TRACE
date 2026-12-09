@@ -13,7 +13,6 @@ import torch
 import tracesim.trace_bindings as traceb
 import tracesim.ghl_bindings as ghlb
 
-
 # ---------------------------------------------------------------------------
 # SymDim
 # ---------------------------------------------------------------------------

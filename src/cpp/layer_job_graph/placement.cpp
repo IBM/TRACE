@@ -5,11 +5,15 @@ SPDX-License-Identifier: Apache-2.0
 */
 
 #include "placement.h"
+#include <algorithm>
 #include <boost/graph/breadth_first_search.hpp>
 #include <boost/graph/floyd_warshall_shortest.hpp>
 #include <boost/range/iterator_range.hpp>
 #include <boost/utility/string_ref.hpp>
+#include <numeric>
+#include <optional>
 #include <queue>
+#include <tuple>
 #include "../jobs/job.h"
 #include "../layers/layer.h"
 #include "../system/edge.h"
@@ -123,7 +127,8 @@ void ResourceManager::init(const std::shared_ptr<System>& system) {
   }
 }
 
-SystemVertex ResourceManager::allocateResource(std::string const& op, SystemVertex ref_vertex) {
+SystemVertex ResourceManager::allocateResource(std::string const& op, SystemVertex ref_vertex,
+                                               const std::unordered_set<SystemVertex>& excluded) {
   auto it = op_resources.find(op);
   if (it == op_resources.end() || it->second.empty()) {
     spdlog::warn("No resource found for requested op {}", op);
@@ -131,11 +136,18 @@ SystemVertex ResourceManager::allocateResource(std::string const& op, SystemVert
   }
 
   auto& options = it->second;
-  auto minVertex = options.begin();
-  for (auto resource = options.begin(); resource != options.end() && ref_vertex != -1; resource++) {
+  auto minVertex = options.end();
+  for (auto resource = options.begin(); resource != options.end(); resource++) {
+    if (excluded.contains(resource->vertex))
+      continue;
     /// TODO: We need to do something with the assigned-ness of a resource
-    if (resource_distances[ref_vertex][resource->vertex] < resource_distances[ref_vertex][minVertex->vertex])
+    if (minVertex == options.end() ||
+        (ref_vertex != -1 && resource_distances[ref_vertex][resource->vertex] < resource_distances[ref_vertex][minVertex->vertex]))
       minVertex = resource;
+  }
+  if (minVertex == options.end()) {
+    spdlog::warn("All resources for requested op {} are excluded", op);
+    return -1;
   }
 
   auto assignedVertex = minVertex->vertex;
@@ -291,10 +303,74 @@ bool check_for_matching_io(const std::shared_ptr<Job>& job, const std::shared_pt
   return false;
 }
 
+/**
+ * @brief Groups the vertices that are connected by SYNCHRONOUS scheduling edges.
+ *
+ * The jobs of one group start at the same time, so they must run on distinct resources.
+ */
+struct SynchronousGroups {
+  std::vector<LayerJobGraph::VertexDescriptor> group;  ///< For every vertex, the representative vertex of its group
+  std::vector<int> position;                           ///< For every vertex, its position along the synchronous edges of its group
+  std::vector<int> size;                               ///< For every vertex, the number of vertices in its group
+};
+
+SynchronousGroups find_synchronous_groups(const BaseLayerJobGraphType& g) {
+  using Vertex = LayerJobGraph::VertexDescriptor;
+  auto is_synchronous = [&g](auto e) {
+    return std::static_pointer_cast<Dependency>(g[e])->schedulingDependencyType() == SchedulingDependencyType::SYNCHRONOUS;
+  };
+  SynchronousGroups groups{std::vector<Vertex>(b::num_vertices(g)), std::vector<int>(b::num_vertices(g), 0),
+                           std::vector<int>(b::num_vertices(g), 0)};
+  std::iota(groups.group.begin(), groups.group.end(), Vertex{0});
+  auto find = [&groups](Vertex v) {
+    while (groups.group[v] != v) {
+      groups.group[v] = groups.group[groups.group[v]];
+      v = groups.group[v];
+    }
+    return v;
+  };
+  for (auto e : b::make_iterator_range(b::edges(g)))
+    if (is_synchronous(e))
+      groups.group[find(b::source(e, g))] = find(b::target(e, g));
+  std::vector<int> group_sizes(b::num_vertices(g), 0);
+  for (Vertex v : b::make_iterator_range(b::vertices(g))) {
+    groups.group[v] = find(v);
+    group_sizes[groups.group[v]]++;
+  }
+  for (Vertex v : b::make_iterator_range(b::vertices(g)))
+    groups.size[v] = group_sizes[groups.group[v]];
+
+  // The synchronous edges form a DAG: relax the positions from the group roots outwards
+  std::queue<Vertex> pending;
+  for (Vertex v : b::make_iterator_range(b::vertices(g)))
+    if (std::ranges::none_of(b::make_iterator_range(b::in_edges(v, g)), is_synchronous))
+      pending.push(v);
+  while (!pending.empty()) {
+    Vertex v = pending.front();
+    pending.pop();
+    for (auto e : b::make_iterator_range(b::out_edges(v, g))) {
+      Vertex target = b::target(e, g);
+      if (is_synchronous(e) && groups.position[target] < groups.position[v] + 1) {
+        groups.position[target] = groups.position[v] + 1;
+        pending.push(target);
+      }
+    }
+  }
+  return groups;
+}
+
 void LayerJobGraph::place_jobs(const std::string& yaml_filename) {
   spdlog::debug("START placement");
   // {node, last_nearest_resource}
   std::map<Vertex, SystemVertex> v_resource_map;
+  // Jobs of one synchronous group start together, so they need distinct resources
+  const auto sync_groups = find_synchronous_groups(graph_);
+  std::map<std::pair<Vertex, std::string>, std::unordered_set<SystemVertex>> group_resources;
+  // The weight slices of a synchronous group (e.g. the column slices of a wide matmul) that stem from the same node before the
+  // batch split run the same weights, which live on one resource.
+  // Keyed by the original node, the mapping and the position within the synchronous group.
+  using WeightKey = std::tuple<int, std::string, int>;
+  std::map<WeightKey, SystemVertex> weight_resources;
 
   for (Vertex v : vertex_range())
     if (b::in_degree(v, graph_) == 0)
@@ -309,9 +385,23 @@ void LayerJobGraph::place_jobs(const std::string& yaml_filename) {
         spdlog::trace("job {} w/mapping {}: already placed at resource {} ({}); skipping auto placement", job->id(), job->mapping(),
                       job->resource()->getResourcePath(), job->resource()->getResourceName());
         nearest_resource = job->resource()->parent()->id();
+        group_resources[{sync_groups.group[v], job->mapping()}].insert(nearest_resource);
       } else {
         auto mapping = job->mapping();
-        nearest_resource = ResourceManager::getInstance().allocateResource(mapping, last_nearest_resource);
+        auto& group_resource_set = group_resources[{sync_groups.group[v], mapping}];
+        std::optional<WeightKey> weight_key;
+        if (sync_groups.size[v] > 1 && job->containsInputArgument("original_id")) {
+          weight_key = {py::cast<int>(job->inputArgument("original_id", true).constantValue()), mapping, sync_groups.position[v]};
+        }
+        if (weight_key && weight_resources.contains(*weight_key)) {
+          nearest_resource = weight_resources.at(*weight_key);
+        } else {
+          nearest_resource = ResourceManager::getInstance().allocateResource(mapping, last_nearest_resource, group_resource_set);
+          if (weight_key && nearest_resource != -1)
+            weight_resources[*weight_key] = nearest_resource;
+        }
+        if (nearest_resource != -1)
+          group_resource_set.insert(nearest_resource);
         auto op = ResourceManager::getInstance().getOp(nearest_resource, mapping);
         if (op) {
           job->set_resource(op);

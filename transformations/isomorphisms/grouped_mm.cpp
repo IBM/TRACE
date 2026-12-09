@@ -10,6 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 #include "../../layer_job_graph.h"
 #include "common/vertex_comp_functions.h"
 #include "register_isomorphism.h"
+#include <format>
 #include <pybind11/pybind11.h>
 #include <torch/extension.h>
 
@@ -49,6 +50,9 @@ public:
       else
         corresponding_inner_vs[v] = {};
     }
+    if (!cumsum_node)
+      throw errors::Verify(
+          "grouped_mm: matched subgraph has no aten::cumsum node");
     auto tt = py::cast<torch::Tensor>(cumsum_node->output());
     auto t = tt.to(torch::kCPU).contiguous();
     std::vector<int64_t> expert_list(t.data_ptr<int32_t>(),
@@ -61,6 +65,12 @@ public:
         current_cum_sum = expert_list[expert];
       }
     }
+    int num_sel_experts = gu_node->tensorSizes()[0][0].concreteInt();
+    if (static_cast<int>(selected_experts.size()) != num_sel_experts)
+      throw errors::Verify(
+          std::format("grouped_mm: the routing selects {} distinct experts, "
+                      "but the grouped matmul has {} rows",
+                      selected_experts.size(), num_sel_experts));
     b::clear_out_edges(cumsum_v, ret_graph);
     for (VertexDescriptor root_v : root_vs) {
       auto root_node =
@@ -80,7 +90,6 @@ public:
                   ret_graph);
     }
     int tot_experts = cumsum_node->tensorSizes()[0][0].concreteInt();
-    int num_sel_experts = gu_node->tensorSizes()[0][0].concreteInt();
     for (auto &[orig_v, corr_vs] : corresponding_inner_vs) {
       auto orig_node =
           std::dynamic_pointer_cast<VirtualNode>(ret_graph[orig_v]);

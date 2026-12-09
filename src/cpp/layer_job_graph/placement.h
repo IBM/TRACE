@@ -125,8 +125,8 @@ class ResourceManager {
 
   void init(const std::shared_ptr<System>& system);
 
-  /// @brief Get closest resource for the requested op
-  SystemVertex allocateResource(std::string const& op, SystemVertex ref_vertex);
+  /// @brief Get closest resource for the requested op, never returning one of the excluded resources
+  SystemVertex allocateResource(std::string const& op, SystemVertex ref_vertex, const std::unordered_set<SystemVertex>& excluded = {});
 
   std::shared_ptr<Op> getOp(SystemVertex v, std::string const& opName);
 };
