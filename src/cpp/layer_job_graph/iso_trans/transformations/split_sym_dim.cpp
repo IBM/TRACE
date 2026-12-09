@@ -465,6 +465,9 @@ transformationFunctionSignature split_sym_dim = [](const py::kwargs& kwargs) {
     Vertex orig = kv.first;
     auto orig_node = std::dynamic_pointer_cast<VirtualNode>(expanded[orig]);
     auto sym_idx = contains_target_sym_dim(orig_node, trg_dim);
+    if (!sym_idx)
+      throw errors::Verify(std::format("Node {} ({}) is a leaf output of the split but does not carry the split symbol {}", orig,
+                                       orig_node->opName(), trg_dim));
     // store and remove original boundary edges
     std::vector<DependencyEdgePtr> orig_edges;
     for (const auto& outgoing : kv.second) {

@@ -262,7 +262,9 @@ def get_tensor_size(tensor_size, dynamic_symbols: set[str] | None = None):
     Args:
         tensor_size: Tensor dimension(s) - int, torch.SymInt, or iterable of these.
         dynamic_symbols: Set of symbol name strings that are explicitly dynamic.
-            Symbols not in this set with valid hints are concretized immediately.
+            A symbolic dimension stays symbolic if any of the symbols in its expression
+            (e.g. ``s16`` in ``2*s16``) is in this set. All other symbolic dimensions
+            with a valid hint are concretized immediately.
 
     Returns:
         List of SymDim objects representing the tensor dimensions.
@@ -278,10 +280,10 @@ def get_tensor_size(tensor_size, dynamic_symbols: set[str] | None = None):
         if isinstance(dim, int):
             return traceb.SymDim(dim)
         hint = getattr(getattr(dim, "node", None), "hint", None)
-        sym_str = str(dim)
-        if hint is not None and sym_str not in dynamic_symbols:
+        is_dynamic = any(str(sym) in dynamic_symbols for sym in dim.node.expr.free_symbols)
+        if hint is not None and not is_dynamic:
             return traceb.SymDim(int(hint))
-        return traceb.SymDim(sym_str, hint if hint is not None else -1)
+        return traceb.SymDim(str(dim), hint if hint is not None else -1)
 
     if iterable_not_tensor(tensor_size):
         return [convert_dim(dim) for dim in tensor_size]
@@ -628,6 +630,8 @@ def construct_layer_job_graph(
             dynamic_dims = []
             if "val" in node.meta and isinstance(node.meta["val"], torch.SymInt):
                 dynamic_dims = [traceb.SymDim(node.meta["val"].__str__())]
+                # Arithmetic on symbolic dimensions is shape math, not work for a hardware resource
+                node.meta["mapping"] = "dont_map"
             if node_target in sym_targets:
                 op_name = node_target.__name__
             else:
