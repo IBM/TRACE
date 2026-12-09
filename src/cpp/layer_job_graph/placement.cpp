@@ -363,7 +363,7 @@ void LayerJobGraph::place_jobs(const std::string& yaml_filename) {
   spdlog::debug("START placement");
   // {node, last_nearest_resource}
   std::map<Vertex, SystemVertex> v_resource_map;
-  // Jobs of one synchronous group start together, so they need distinct resources
+  // Jobs of one synchronous group start together, so they need distinct resources.
   const auto sync_groups = find_synchronous_groups(graph_);
   std::map<std::pair<Vertex, std::string>, std::unordered_set<SystemVertex>> group_resources;
   // The weight slices of a synchronous group (e.g. the column slices of a wide matmul) that stem from the same node before the
