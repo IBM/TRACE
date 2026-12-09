@@ -571,11 +571,13 @@ latency_t SchedulingEdgesScheduler::schedule_impl() {
   std::vector<schedulable_job> unschedulable_jobs;
 
   while (!schedulable_candidate_jobs_.empty()) {
+    bool scheduled_any_job = false;
     while (!schedulable_candidate_jobs_.empty()) {
       schedulable_job candidate_job = schedulable_candidate_jobs_.top();
       Vertex v = candidate_job.vertex_id;
       schedulable_candidate_jobs_.pop();
       if (is_job_schedulable(v)) {
+        scheduled_any_job = true;
         auto new_candidate_jobs = schedule_job(v);
         for (const auto& new_candidate_job : new_candidate_jobs)
           schedulable_candidate_jobs_.push(new_candidate_job);
@@ -603,6 +605,50 @@ latency_t SchedulingEdgesScheduler::schedule_impl() {
         }
       } else
         unschedulable_jobs.push_back(candidate_job);
+    }
+    // Retrying the same candidates without any scheduling in between can never succeed, so this is a deadlock.
+    if (!scheduled_any_job) {
+      // Find the job of the scheduling edge chain that prevents the candidate from being scheduled
+      std::function<std::optional<Vertex>(Vertex)> find_blocking_job = [&](Vertex v) -> std::optional<Vertex> {
+        for (auto e : b::make_iterator_range(b::out_edges(v, graph_)))
+          if (std::static_pointer_cast<Dependency>(graph_[e])->schedulingDependencyType() != SchedulingDependencyType::UNSPECIFIED)
+            if (auto blocking_job = find_blocking_job(b::target(e, graph_)))
+              return blocking_job;
+        bool has_no_free_channel = upstream_jobs_.contains(v) && job_cache_[v] && !transfer_cache_[v] &&
+                                   free_channels_.at(job_cache_[v]->resource()->parent()) == 0;
+        if (has_no_free_channel || n_inputs_scheduled_[v] < b::in_degree(v, graph_) - same_cluster_inputs_[v])
+          return v;
+        return std::nullopt;
+      };
+      std::string blocked_jobs;
+      for (const auto& candidate_job : unschedulable_jobs) {
+        Vertex v = candidate_job.vertex_id;
+        blocked_jobs += std::format("\n  vertex {} ({})", v, std::dynamic_pointer_cast<VirtualNode>(graph_[v])->opName());
+        if (auto blocking_job = find_blocking_job(v)) {
+          Vertex b_v = *blocking_job;
+          blocked_jobs += std::format(" waits for vertex {} ({}): {} of {} inputs scheduled", b_v,
+                                      std::dynamic_pointer_cast<VirtualNode>(graph_[b_v])->opName(), n_inputs_scheduled_[b_v],
+                                      b::in_degree(b_v, graph_));
+          if (job_cache_[b_v] && !transfer_cache_[b_v] && upstream_jobs_.contains(b_v)) {
+            auto resource = std::dynamic_pointer_cast<ResourceNode>(job_cache_[b_v]->resource()->parent());
+            blocked_jobs += std::format(", resource {} has {} of {} channels free", resource->getResourceName(),
+                                        free_channels_.at(resource), resource->channels());
+            // Name the scheduled jobs holding the channels of the resource and the downstream jobs they wait for
+            for (const auto& [holder, downstream] : downstream_jobs_) {
+              if (!is_scheduled_[holder] || transfer_cache_[holder] || !upstream_jobs_.contains(holder) ||
+                  job_cache_[holder]->resource()->parent() != resource)
+                continue;
+              auto unscheduled = std::ranges::find_if(downstream, [this](Vertex d) { return !is_scheduled_[d]; });
+              if (unscheduled != downstream.end())
+                blocked_jobs += std::format("\n      held by vertex {} ({}) until vertex {} ({}) is scheduled", holder,
+                                            std::dynamic_pointer_cast<VirtualNode>(graph_[holder])->opName(), *unscheduled,
+                                            std::dynamic_pointer_cast<VirtualNode>(graph_[*unscheduled])->opName());
+            }
+          }
+        }
+      }
+      throw errors::Runtime(std::format("Scheduling deadlock: none of the {} remaining candidate jobs can be scheduled:{}",
+                                        unschedulable_jobs.size(), blocked_jobs));
     }
     for (const auto& candidate_job : unschedulable_jobs) {
       // candidate_job.earliest_start_time = calculate_earliest_start_time(candidate_job.vertex_id, candidate_job.earliest_start_time);
