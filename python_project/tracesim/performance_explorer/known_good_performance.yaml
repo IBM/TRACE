@@ -1,0 +1,55 @@
+# Small deterministic fixture for manually checking performance_explorer.py.
+#
+# Use with:
+#   python performance_explorer.py known_good_performance.yaml "" /tmp/perfexp_known_good
+#
+# All meaningful activity is within [0, 10] ns. In the GUI, Shift-click the
+# start of a 0-10 activity bar and Ctrl-click the end of a 0-10 activity bar to
+# force the summary window to exactly 0-10 ns.
+
+compute:
+  alu:
+    static_energy: 1
+    dynamic_energy: 4
+    area: 1
+    gatable: true
+    active_cycles:
+      - [0, 10]
+  vector:
+    static_energy: 2
+    dynamic_energy: 3
+    area: 1
+    gatable: true
+    active_cycles:
+      - [0, 10]
+
+memory:
+  sram:
+    static_energy: 2
+    dynamic_energy: 8
+    area: 1
+    gatable: false
+    active_cycles:
+      - [0, 10]
+  dram:
+    static_energy: 0
+    dynamic_energy: 10
+    area: 1
+    gatable: true
+    active_cycles:
+      - [0, 5]
+
+io:
+  link:
+    static_energy: 5
+    dynamic_energy: 0
+    area: 1
+    gatable: false
+    active_cycles: []
+  sensor:
+    static_energy: 1
+    dynamic_energy: 1
+    area: 1
+    gatable: true
+    active_cycles:
+      - [5, 10]

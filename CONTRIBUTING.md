@@ -69,17 +69,18 @@ local git repository using the following command:
 git commit -s
 ```
 
-<!-- ## Setup
-
-**FIXME** Please add any special setup instructions for your project to help the developer
-become productive quickly.
-
 ## Testing
 
-**FIXME** Please provide information that helps the developer test any changes they make
-before submitting.
+```python
+pytest
+```
 
 ## Coding style guidelines
 
-**FIXME** Optional, but recommended: please share any specific style guidelines you might
-have for your project. -->
+```bash
+# Python
+black python_project
+
+# C++ (clang-format hook from .pre-commit-config.yaml; style in src/cpp/.clang-format)
+pre-commit run clang-format --all-files
+```

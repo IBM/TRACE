@@ -1,0 +1,2434 @@
+system_70:
+  top_node_71:
+    clock_69:
+      macro_clock_6:
+        static_energy: 0.67
+        dynamic_energy: 0
+        area: 0.1
+        gatable: false
+        active_cycles:
+          []
+    memory_67:
+      staging_dram_3:
+        static_energy: 0
+        dynamic_energy: 0
+        area: 0
+        gatable: false
+        active_cycles:
+          - [0, 0]
+    memory_pipelined_68:
+      staging_dram_pipelined_4:
+        static_energy: 0
+        dynamic_energy: 0
+        area: 0
+        gatable: false
+        active_cycles:
+          - [0, 0]
+    mvm_macro_72:
+      io_landing_pad_0:
+        staging_cat_0:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [352, 352]
+            - [24495, 24495]
+            - [24962, 24962]
+            - [25792, 25792]
+            - [26250, 26250]
+            - [48122, 48122]
+            - [48589, 48589]
+            - [49419, 49419]
+        staging_macro_2:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [0, 0]
+            - [352, 352]
+            - [24127, 24127]
+            - [24601, 24601]
+            - [24962, 24962]
+            - [25898, 25898]
+            - [26250, 26250]
+            - [47754, 47754]
+            - [48228, 48228]
+            - [48589, 48589]
+            - [49525, 49525]
+      mvm_cluster_1:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_10:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24191, 24463]
+            - [48292, 48564]
+      mvm_cluster_11:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_12:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_13:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_14:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_15:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_16:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_17:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_18:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_19:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_2:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_20:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48292, 48564]
+      mvm_cluster_21:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_22:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_23:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_24:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_25:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_26:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_27:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_28:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+            - [48884, 49403]
+      mvm_cluster_29:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_3:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_30:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_31:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_32:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_33:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_34:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_35:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_36:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_37:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_38:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24938, 24954]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [24937, 24938]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24665, 24937]
+      mvm_cluster_39:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_4:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_40:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_41:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_42:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_43:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_44:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_45:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_46:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25257, 25776]
+      mvm_cluster_47:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_48:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_49:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_5:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_50:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_51:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_52:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [25962, 26234]
+      mvm_cluster_53:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [47818, 48090]
+      mvm_cluster_54:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [47818, 48090]
+      mvm_cluster_55:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [47818, 48090]
+      mvm_cluster_56:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            []
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            []
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [47818, 48090]
+      mvm_cluster_57:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_58:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_59:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_6:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [64, 336]
+            - [48292, 48564]
+      mvm_cluster_60:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_61:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_62:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_63:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_64:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [48292, 48564]
+      mvm_cluster_7:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24191, 24463]
+            - [48292, 48564]
+      mvm_cluster_8:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24191, 24463]
+            - [48292, 48564]
+      mvm_cluster_9:
+        cluster_mul_10:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [48565, 48581]
+        cluster_silu_8:
+          static_energy: 0
+          dynamic_energy: 0.0032
+          area: 0.5
+          gatable: false
+          active_cycles:
+            - [48564, 48565]
+        cluster_vmm_7:
+          static_energy: 0
+          dynamic_energy: 1
+          area: 0.9
+          gatable: true
+          active_cycles:
+            - [24191, 24463]
+            - [48292, 48564]
+      post_processor_65:
+        macro_add_9:
+          static_energy: 0
+          dynamic_energy: 1e-05
+          area: 1.4
+          gatable: false
+          active_cycles:
+            - [24495, 24601]
+            - [25792, 25898]
+            - [48122, 48228]
+            - [49419, 49525]
+    npu_element_66:
+      npu_attention_11:
+        static_energy: 0
+        dynamic_energy: 200
+        area: 0
+        gatable: false
+        active_cycles:
+          - [13048, 23627]
+          - [36675, 47254]
+      staging_npu_5:
+        static_energy: 0
+        dynamic_energy: 0
+        area: 0
+        gatable: false
+        active_cycles:
+          - [941, 941]
+          - [26839, 26839]
+interconnects:
+  DRAM:
+    memory_67<memory_npu_p2p>npu_element_66:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        - [0, 9169]
+        - [23627, 32796]
+    memory_pipelined_68<memory_npu_p2p_pipelined>npu_element_66:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        - [9169, 18338]
+        - [32796, 41965]
+    npu_element_66<memory_npu_p2p>memory_67:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        []
+    npu_element_66<memory_npu_p2p_pipelined>memory_pipelined_68:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        []
+  NPU<->CNAND:
+    io_landing_pad_0<npu_macro_p2p>npu_element_66:
+      static_energy: 0
+      dynamic_energy: 3.072
+      gatable: false
+      active_cycles:
+        - [352, 941]
+        - [26250, 26839]
+    npu_element_66<npu_macro_p2p>io_landing_pad_0:
+      static_energy: 0
+      dynamic_energy: 3.072
+      gatable: false
+      active_cycles:
+        - [23627, 24186]
+        - [47254, 47813]
+  p2p_in:
+    io_landing_pad_0<p2p_in>mvm_cluster_1:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_10:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24127, 24191]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_11:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_12:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_13:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_14:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_15:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_16:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_17:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_18:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_19:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_2:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_20:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_21:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_22:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_23:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_24:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_25:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_26:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_27:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_28:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+        - [48589, 48884]
+    io_landing_pad_0<p2p_in>mvm_cluster_29:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_3:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_30:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_31:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_32:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_33:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_34:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_35:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_36:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_37:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_38:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24601, 24665]
+    io_landing_pad_0<p2p_in>mvm_cluster_39:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_4:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_40:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_41:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_42:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_43:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_44:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_45:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_46:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24962, 25257]
+    io_landing_pad_0<p2p_in>mvm_cluster_47:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_48:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_49:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_5:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_50:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_51:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_52:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25898, 25962]
+    io_landing_pad_0<p2p_in>mvm_cluster_53:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [47754, 47818]
+    io_landing_pad_0<p2p_in>mvm_cluster_54:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [47754, 47818]
+    io_landing_pad_0<p2p_in>mvm_cluster_55:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [47754, 47818]
+    io_landing_pad_0<p2p_in>mvm_cluster_56:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [47754, 47818]
+    io_landing_pad_0<p2p_in>mvm_cluster_57:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_58:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_59:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_6:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [0, 64]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_60:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_61:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_62:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_63:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_64:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_7:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24127, 24191]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_8:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24127, 24191]
+        - [48228, 48292]
+    io_landing_pad_0<p2p_in>mvm_cluster_9:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24127, 24191]
+        - [48228, 48292]
+  p2p_out:
+    mvm_cluster_10<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24463, 24495]
+        - [48581, 48589]
+    mvm_cluster_11<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_12<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_13<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_14<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_15<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_16<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_17<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_18<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_19<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_1<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_20<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [48581, 48589]
+    mvm_cluster_21<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_22<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_23<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_24<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_25<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_26<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_27<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_28<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+        - [49403, 49419]
+    mvm_cluster_29<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_2<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_30<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_31<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_32<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_33<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_34<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_35<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_36<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_37<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_38<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24954, 24962]
+    mvm_cluster_39<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_3<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_40<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_41<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_42<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_43<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_44<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_45<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_46<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [25776, 25792]
+    mvm_cluster_47<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_48<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_49<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_4<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_50<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_51<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_52<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [26234, 26250]
+    mvm_cluster_53<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48090, 48122]
+    mvm_cluster_54<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48090, 48122]
+    mvm_cluster_55<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48090, 48122]
+    mvm_cluster_56<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48090, 48122]
+    mvm_cluster_57<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_58<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_59<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_5<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_60<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_61<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_62<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_63<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_64<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [48581, 48589]
+    mvm_cluster_6<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [336, 352]
+        - [48581, 48589]
+    mvm_cluster_7<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24463, 24495]
+        - [48581, 48589]
+    mvm_cluster_8<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24463, 24495]
+        - [48581, 48589]
+    mvm_cluster_9<p2p_out>io_landing_pad_0:
+      static_energy: 0.01
+      dynamic_energy: 1
+      gatable: false
+      active_cycles:
+        - [24463, 24495]
+        - [48581, 48589]
+  uncategorized:
+    io_landing_pad_0<cnand_p2p>post_processor_65:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        - [24495, 24495]
+        - [24601, 24601]
+        - [25792, 25792]
+        - [25898, 25898]
+        - [48122, 48122]
+        - [48228, 48228]
+        - [49419, 49419]
+    post_processor_65<cnand_p2p>io_landing_pad_0:
+      static_energy: 0
+      dynamic_energy: 0
+      gatable: false
+      active_cycles:
+        - [24601, 24601]
+        - [25898, 25898]
+        - [48228, 48228]
+        - [49525, 49525]

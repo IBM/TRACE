@@ -1,0 +1,88 @@
+- apply_transformation:
+    import: tracesim.trace_bindings
+    logging: "Splitting sym dim..."
+    arguments:
+      - layer_job_graph
+      - "split_sym_dim"
+    generate_graphs: "debug/layers_split_sym_dim"
+- map_jobs:
+    import: .mapping_placement
+    logging: "Mapping virtual nodes..."
+    arguments:
+      - layer_job_graph
+      - options
+    return: mapping_d
+- apply_transformation:
+    import: tracesim.trace_bindings
+    logging: "Lowering virtual nodes to jobs..."
+    arguments:
+      - layer_job_graph
+      - "lower_layers_to_jobs"
+      - system: system
+      - mappings: mapping_d
+    generate_graphs: "debug/jobs"
+- apply_isomorphism:
+    import: tracesim.trace_bindings
+    logging: "Expanding accumulations..."
+    arguments:
+      - layer_job_graph
+      - "expand_sum"
+      - system: system
+    generate_graphs: "debug/jobs_expand_sum"
+- apply_isomorphism:
+    import: tracesim.trace_bindings
+    logging: "Applying transformation: token_split..."
+    arguments:
+      - layer_job_graph
+      - "token_split"
+      - system: system
+    generate_graphs: "debug/token_split"
+- apply_isomorphism:
+    import: tracesim.trace_bindings
+    logging: "Eliding cats..."
+    arguments:
+      - layer_job_graph
+      - "elide_cat"
+      - system: system
+    generate_graphs: "debug/elide_cat"
+- apply_isomorphism:
+    import: tracesim.trace_bindings
+    logging: "Applying transformation: split_element_wise_job_chains..."
+    arguments:
+      - layer_job_graph
+      - "split_element_wise_job_chains"
+      - job_mappings:
+          - "alu_add"
+          - "dpu_relu"
+    generate_graphs: "debug/jobs_split_individual"
+- place_jobs:
+    import: .mapping_placement
+    logging: "Placing jobs..."
+    arguments:
+      - layer_job_graph
+      - options
+    generate_graphs: "debug/final_jobs_placed"
+- apply_transformation:
+    import: tracesim.trace_bindings
+    logging: "Inserting transfer jobs..."
+    arguments:
+      - layer_job_graph
+      - "insert_transfer_jobs"
+      - system: system
+    generate_graphs: "debug/transfer_inserted"
+# - optimize_transfer_jobs:
+#     import: .mapping_placement
+#     logging: "Optimizing transfer jobs..."
+#     arguments:
+#       - layer_job_graph
+#       - system
+#       - options
+#     generate_graphs: "debug/transfer_jobs_optimized"
+- apply_isomorphism:
+    import: tracesim.trace_bindings
+    logging: "Inserting accumulator tree..."
+    arguments:
+      - layer_job_graph
+      - "accumulate_tree"
+      - system: system
+    generate_graphs: "debug/accumulate_tree"

@@ -1,0 +1,23 @@
+- map_jobs:
+    import: .mapping_placement
+    logging: "Mapping virtual nodes..."
+    arguments:
+      - layer_job_graph
+      - options
+    return: mapping_d
+- apply_transformation:
+    import: tracesim.trace_bindings
+    logging: "Lowering virtual nodes to jobs..."
+    arguments:
+      - layer_job_graph
+      - "lower_layers_to_jobs"
+      - system: system
+      - mappings: mapping_d
+    generate_graphs: "debug/jobs"
+- apply_transformation:
+    import: tracesim.trace_bindings
+    logging: "Splitting sym dim..."
+    arguments:
+      - layer_job_graph
+      - "split_sym_dim"
+    generate_graphs: "debug/layers_split_sym_dim"

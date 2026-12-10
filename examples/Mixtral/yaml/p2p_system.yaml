@@ -1,0 +1,305 @@
+# Point-to-point (p2p) bus topology: all 64 mvm_clusters connected directly to io_landing_pad
+# via separate input and output interconnects (no intermediate routers)
+---
+use_system_defaults: True
+# Ops and their implementations that can be performed by elements in the system
+implementations:
+  add:
+    - aten::add
+  mul:
+    - aten::mul
+  silu:
+    - aten::silu
+  vmm:
+    - trace_ops::dense_layer
+    - trace_ops::grouped_mm
+  attention:
+    - trace_ops::attention
+    - trace_ops::attention_2
+  softmax:
+    - aten::_softmax
+  staging:
+    - aten::alias
+  cat:
+    - aten::cat
+  clock:
+    - no_op # Only static energy consumption
+
+ops:
+  staging_cat:
+    type: cat
+    width: 1000000
+    staging: true
+  staging_base:
+    type: staging
+    width: 1000000
+  staging_macro:
+    extends: staging_base
+  staging_dram:
+    extends: staging_base
+  staging_dram_pipelined:
+    extends: staging_base
+  staging_npu:
+    staging: true
+    extends: staging_base
+  macro_clock:
+    type: clock
+    width: 1000000
+    dynamic_energy: 0.0
+    static_energy: 0.670
+    area: 0.1
+    gatable: false
+  cluster_vmm:
+    type: vmm
+    width: 1000000
+    # Latency = MVM latency + reduction latency over the L leaf groups:
+    #   in_sticks = M // 512 (M: input width), num_tiles = 4 * L, tiers = ceil(in_sticks / num_tiles)
+    #   mvm = 8 * (in_sticks - 1) + 200 (last tile)
+    #         + (200 - 8 * num_tiles - 1) * (tiers - 1) + 200 * floor((tiers - 1) / 4) (tier switches)
+    #   result = mvm + 16 * int(log2(L))
+    latency_lambda: |
+      import math
+      M = job.inputArguments()["self"].shape()[-1].concreteInt()
+      L = job.inputArguments()["L"].constantValue()
+      in_sticks = M // 512
+      num_tiles = L * 4
+      tiers = math.ceil(in_sticks / (num_tiles))
+      data_latency = (in_sticks - 1) * 8
+      tier_latency = (200 - num_tiles * 8 - 1) * (tiers - 1)
+      tier_switch_latency = 200 * math.floor((tiers - 1) / 4)
+      last_tile_latency = 200
+      mvm_only_latency = data_latency + last_tile_latency + tier_latency + tier_switch_latency
+      result = mvm_only_latency + int(math.log(L, 2)) * 16
+    # Dummy value
+    dynamic_energy: 1.0
+    area: 0.9
+    gatable: true
+  cluster_silu:
+    type: silu
+    width: 512
+    base_latency: 1 # Hardcoded for now
+    dynamic_energy: 0.0032
+    area: 0.5
+  macro_add:
+    type: add
+    width: 512
+    latency_lambda: |
+      import math
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      bytes = math.prod(tensor_sizes)
+      if bytes == 12288:
+        print("Halving KQV output")
+        bytes = bytes // 2
+      num_vecs = math.ceil(bytes/512)
+      result = 42 + num_vecs * 8
+    dynamic_energy: 0.00001
+    area: 1.4
+  macro_softmax:
+    type: softmax
+    width: 512
+    base_latency: 1
+    dynamic_energy: 0.0001
+    area: 0.1
+  cluster_mul:
+    type: mul
+    width: 512
+    base_latency: 16 # Hardcoded for now, dependent on accumulator architecture
+    dynamic_energy: 0.00001
+    area: 1.4
+  macro_mul:
+    type: mul
+    width: 512
+    base_latency: 16 # Hardcoded for now, dependent on accumulator architecture
+    dynamic_energy: 0.00001
+    area: 1.4
+  npu_attention:
+    type: attention
+    width: 512
+    # Attention latency as profiled on GPU is a lookup on the batch size
+    # (first dim of the first tensor)
+    latency_lambda: |
+      batch_size = job.tensorSizes()[0][0].concreteInt()
+      attention_times = {1: 10579, 2: 10535, 4: 11891, 8: 12012, 16: 24025}
+      if batch_size not in attention_times:
+        raise NotImplementedError(f"Invalid batch size {batch_size}")
+      result = attention_times[batch_size]
+    dynamic_energy: 200 # W -> nJ/nS
+
+# Interconnects that can be used in nodes or fabrics
+interconnects:
+  # p2p input: direct bus from io_landing_pad to each mvm_cluster
+  p2p_in:
+    type: p2p
+    dir: UNI
+    width: 10000000
+    pipeline_stages: 0
+    stage: true
+    gatable: false
+    following_edge_type: ATOMIC
+    report_category: p2p_in
+    dynamic_energy: 1.0
+    static_energy: 0.01
+    # Latency of delivering the input of a dense layer slice to its cluster (L: leaf configuration of the
+    # dense layer, set on the transfer by insert_transfer_params):
+    #   in_sticks = bytes // 512 (bytes: size of the transferred tensor), num_tiles = 4 * L,
+    #   tiers = ceil(in_sticks / num_tiles)
+    #   result = 8 * in_sticks + (200 - 8 * num_tiles - 1) * (tiers - 1) + 200 * floor((tiers - 1) / 4)
+    #            + pipeline stages of the interconnect
+    latency_lambda: |
+      import math
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      num_bytes = math.prod(tensor_sizes)
+      L = job.inputArguments()["L"].constantValue()
+      in_sticks = num_bytes // 512
+      num_tiles = L * 4
+      tiers = math.ceil(in_sticks / num_tiles)
+      data_latency = in_sticks * 8
+      tier_latency = (200 - num_tiles * 8 - 1) * (tiers - 1)
+      tier_switch_latency = 200 * math.floor((tiers - 1) / 4)
+      result = data_latency + tier_latency + tier_switch_latency + interconnect.pipelineStages()
+  # p2p output: direct bus from each mvm_cluster to io_landing_pad
+  p2p_out:
+    type: p2p
+    dir: UNI
+    width: 100000000
+    pipeline_stages: 0
+    stage: true
+    gatable: false
+    following_edge_type: ATOMIC
+    report_category: p2p_out
+    dynamic_energy: 1.0
+    static_energy: 0.01
+    # Latency of returning the result of a dense layer slice: one 512-byte vector takes 8 cycles, or 16 cycles if
+    # the dense layer adds a residual (transfer has a "residual" argument, set by insert_transfer_params):
+    #   result = pipeline stages of the interconnect + ceil(bytes / 512) * (16 if residual else 8)
+    latency_lambda: |
+      import math
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      num_bytes = math.prod(tensor_sizes)
+      residual_add = "residual" in job.inputArguments()
+      num_vecs = math.ceil(num_bytes / 512)
+      result = interconnect.pipelineStages() + num_vecs * (16 if residual_add else 8)
+  cnand_p2p:
+    type: p2p
+    dir: BI
+    width: 10000000
+    stage: true
+  memory_npu_p2p:
+    type: p2p
+    dir: BI
+    width: 1000000000
+    latency_lambda: |
+      import math
+      memory_speed = 1704 # A100 HBM
+      memory_speed = memory_speed * (1024**3)/1e9 # B/ns
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      dram_bytes = math.prod(tensor_sizes)
+      result=int(dram_bytes//memory_speed)
+    stage: true
+    report_category: DRAM
+    following_edge_type: ATOMIC
+  memory_npu_p2p_pipelined:
+    type: p2p
+    dir: BI
+    width: 1000000000
+    pipeline_stages: 2078
+    latency_lambda: |
+      import math
+      # Attention latency is a lookup on the batch size (first dim of the first tensor)
+      batch_size = job.tensorSizes()[0][0].concreteInt()
+      attention_times = {1: 10579, 2: 10535, 4: 11891, 8: 12012, 16: 24025}
+      if batch_size not in attention_times:
+        raise NotImplementedError(f"Invalid batch size {batch_size}")
+      attention_time = attention_times[batch_size]
+      memory_speed = 1704 # A100 HBM
+      memory_speed = memory_speed * (1024**3)/1e9 # B/ns
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      dram_bytes = math.prod(tensor_sizes)
+      result=int(dram_bytes//memory_speed)
+      pipelining = 1
+      if result > attention_time/2:
+        pipelining = result - int(attention_time/2) - 1
+      interconnect.pipelineStages(pipelining)
+    stage: true
+    report_category: DRAM
+    following_edge_type: ATOMIC
+  npu_macro_p2p:
+    type: p2p
+    dir: BI
+    width: 1000000000
+    pipeline_stages: 500 # startup latency
+    latency_lambda: |
+      import math
+      startup_latency = interconnect.pipelineStages()
+      memory_speed = 64 # PCIe gen4 GB/s
+      memory_speed = memory_speed * (1024**3)/1e9 # B/ns
+      tensor_sizes = [dim.concreteInt() for dim in job.tensorSizes()[0]]
+      bytes = math.prod(tensor_sizes)
+      result=int(bytes//memory_speed) + startup_latency
+    # Assume full utilization when running, 6pJ/bit, 64GB/s 512 b/ns, 6pJ*512*1e3-3 = 3.072nJ/nS = 3.072W
+    dynamic_energy: 3.072
+    report_category: NPU<->CNAND
+    stage: true
+nodes:
+  mvm_cluster:
+    ops:
+      - cluster_vmm
+      - cluster_silu
+      - cluster_mul
+  io_landing_pad:
+    channels: 100
+    ops:
+      - staging_cat
+      - staging_macro
+  post_processor:
+    ops:
+      - macro_add
+      - macro_mul
+      - macro_softmax
+  clock:
+    ops:
+      - macro_clock
+  mvm_macro:
+    vertices:
+      (0,0): io_landing_pad   # Entrance / exit of the macro
+      (1,0..63): mvm_cluster  # 64 clusters, each with a dedicated input and output wire
+      (2,0): post_processor
+
+    edges:
+      - ((0,0),0)<cnand_p2p>((2,0),0) # Connect landing pad to post_processor
+
+      # Point-to-point (p2p) bus input: separate direct wire from landing pad to every cluster
+      - "((0,0),0)<p2p_in>((1,0..64),0)"
+
+      # Point-to-point (p2p) bus output: separate direct wire from every cluster back to landing pad
+      - "((1,0..64),0)<p2p_out>((0,0),0)"
+
+    plot_edges: debug/p2p.svg
+  npu_element:
+    channels: -1
+    ops:
+      - npu_attention
+      - staging_npu
+  memory:
+    channels: -1
+    ops:
+      - staging_dram
+  memory_pipelined:
+    channels: -1
+    ops:
+      - staging_dram_pipelined
+  top_node:
+    vertices:
+      (0,0): mvm_macro
+      (1,0): npu_element
+      (2,0): memory
+      (3,0): memory_pipelined
+      (4,0): clock
+    edges:
+      - ((1,0),0)<npu_macro_p2p>((0,0),0)
+      - ((1,0),0)<memory_npu_p2p>((2,0),0)
+      - ((1,0),0)<memory_npu_p2p_pipelined>((3,0),0)
+
+  system:
+    vertices:
+      (0,0): top_node

@@ -1,0 +1,712 @@
+system_28:
+  fabric0_29:
+    alu_master_33:
+      alu_15:
+        alu_add_0:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [289, 294]
+            - [293, 298]
+            - [673, 678]
+            - [677, 682]
+            - [801, 806]
+            - [805, 810]
+            - [1185, 1190]
+            - [1189, 1194]
+        alu_div_1:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [1249, 1254]
+            - [1313, 1318]
+      memory_16:
+        scratchpad_access_9:
+          static_energy: 0.0001
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+    alu_master_34:
+      alu_18:
+        alu_add_0:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [417, 422]
+            - [421, 426]
+            - [545, 550]
+            - [549, 554]
+            - [929, 934]
+            - [933, 938]
+            - [1057, 1062]
+            - [1061, 1066]
+        alu_div_1:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [1477, 1482]
+            - [1712, 1717]
+      memory_19:
+        scratchpad_access_9:
+          static_energy: 0.0001
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+    dpu_master_31:
+      dpu_max_4:
+        dpu_max_3:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      dpu_relu_6:
+        dpu_relu_2:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      dpu_standard_3:
+        dpu_vmm_8:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      memory_5:
+        scratchpad_access_9:
+          static_energy: 0.0001
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+    dpu_master_32:
+      dpu_max_10:
+        dpu_max_3:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      dpu_relu_12:
+        dpu_relu_2:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      dpu_standard_9:
+        dpu_vmm_8:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      memory_11:
+        scratchpad_access_9:
+          static_energy: 0.0001
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+    rV_30:
+      fused_aff_relu_1:
+        fused_aff_relu_6:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+      memory_0:
+        scratchpad_access_9:
+          static_energy: 0.0001
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            []
+  fabric1_36:
+    tile_master_37:
+      crossbar_24:
+        tile_vmm_7:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [0, 100]
+            - [100, 200]
+            - [200, 300]
+            - [300, 400]
+            - [637, 737]
+            - [960, 1060]
+      tile_post_processing_23:
+        tile_affine_5:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [130, 145]
+            - [230, 245]
+            - [330, 345]
+            - [430, 445]
+            - [767, 782]
+            - [1090, 1105]
+        tile_relu_4:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [576, 576]
+            - [781, 781]
+            - [1104, 1104]
+            - [1120, 1120]
+    tile_master_38:
+      crossbar_26:
+        tile_vmm_7:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [0, 100]
+            - [100, 200]
+            - [200, 300]
+            - [300, 400]
+            - [1238, 1338]
+            - [1473, 1573]
+      tile_post_processing_25:
+        tile_affine_5:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [130, 145]
+            - [230, 245]
+            - [330, 345]
+            - [430, 445]
+            - [1368, 1383]
+            - [1603, 1618]
+        tile_relu_4:
+          static_energy: 0
+          dynamic_energy: 0
+          area: 0
+          gatable: false
+          active_cycles:
+            - [832, 832]
+            - [1382, 1382]
+            - [1398, 1398]
+            - [1617, 1617]
+interconnects:
+  uncategorized:
+    alu_15<DN_bus>bus_node_17:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [294, 418]
+        - [678, 802]
+        - [806, 930]
+        - [1238, 1362]
+    alu_15<DN_bus>memory_16:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    alu_18<DN_bus>bus_node_20:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [422, 546]
+        - [550, 674]
+        - [960, 1084]
+        - [1084, 1208]
+    alu_18<DN_bus>memory_19:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_13<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_13<DN_bus>dpu_max_10:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_13<DN_bus>dpu_standard_9:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_13<DN_bus>memory_11:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_14<DN_bus>dpu_relu_12:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_14<DN_bus>memory_11:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_17<DN_bus>alu_15:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [161, 225]
+        - [225, 289]
+        - [545, 609]
+        - [609, 673]
+        - [673, 737]
+        - [737, 801]
+        - [1057, 1121]
+        - [1121, 1185]
+        - [1185, 1249]
+        - [1249, 1313]
+    bus_node_17<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [294, 418]
+        - [678, 802]
+        - [806, 930]
+        - [1238, 1362]
+    bus_node_17<DN_bus>memory_16:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_20<DN_bus>alu_18:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [289, 353]
+        - [353, 417]
+        - [417, 481]
+        - [481, 545]
+        - [801, 865]
+        - [865, 929]
+        - [929, 993]
+        - [993, 1057]
+        - [1413, 1477]
+        - [1648, 1712]
+    bus_node_20<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [422, 546]
+        - [550, 674]
+        - [960, 1084]
+        - [1084, 1208]
+    bus_node_20<DN_bus>memory_19:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_21<DN_bus>bus_node_13:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_21<DN_bus>bus_node_17:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [161, 225]
+        - [225, 289]
+        - [545, 609]
+        - [609, 673]
+        - [673, 737]
+        - [737, 801]
+        - [1057, 1121]
+        - [1121, 1185]
+        - [1185, 1249]
+        - [1249, 1313]
+    bus_node_21<DN_bus>bus_node_2:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_21<DN_bus>bus_node_20:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [289, 353]
+        - [353, 417]
+        - [417, 481]
+        - [481, 545]
+        - [801, 865]
+        - [865, 929]
+        - [929, 993]
+        - [993, 1057]
+        - [1413, 1477]
+        - [1648, 1712]
+    bus_node_21<DN_bus>bus_node_22:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [294, 418]
+        - [422, 546]
+        - [550, 674]
+        - [678, 802]
+        - [806, 930]
+        - [960, 1084]
+        - [1084, 1208]
+        - [1238, 1362]
+    bus_node_21<DN_bus>bus_node_7:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_22<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [161, 225]
+        - [225, 289]
+        - [289, 353]
+        - [353, 417]
+        - [417, 481]
+        - [481, 545]
+        - [545, 609]
+        - [609, 673]
+        - [673, 737]
+        - [737, 801]
+        - [801, 865]
+        - [865, 929]
+        - [929, 993]
+        - [993, 1057]
+        - [1057, 1121]
+        - [1121, 1185]
+        - [1185, 1249]
+        - [1249, 1313]
+        - [1413, 1477]
+        - [1648, 1712]
+    bus_node_22<DN_bus>mesh_node_27:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [294, 418]
+        - [422, 546]
+        - [550, 674]
+        - [678, 802]
+        - [806, 930]
+        - [960, 1084]
+        - [1084, 1208]
+        - [1238, 1362]
+    bus_node_2<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_2<DN_bus>fused_aff_relu_1:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_2<DN_bus>memory_0:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_7<DN_bus>bus_node_21:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_7<DN_bus>dpu_max_4:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_7<DN_bus>dpu_standard_3:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_7<DN_bus>memory_5:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_8<DN_bus>dpu_relu_6:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    bus_node_8<DN_bus>memory_5:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    crossbar_24<unidirectional_tile_p2p>tile_post_processing_23:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [100, 130]
+        - [200, 230]
+        - [300, 330]
+        - [400, 430]
+        - [430, 460]
+        - [546, 576]
+        - [737, 767]
+        - [930, 960]
+        - [1060, 1090]
+        - [1090, 1120]
+    crossbar_26<unidirectional_tile_p2p>tile_post_processing_25:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [100, 130]
+        - [200, 230]
+        - [300, 330]
+        - [400, 430]
+        - [674, 704]
+        - [802, 832]
+        - [1208, 1238]
+        - [1338, 1368]
+        - [1368, 1398]
+        - [1573, 1603]
+    dpu_max_10<DN_bus>bus_node_13:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    dpu_max_4<DN_bus>bus_node_7:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    dpu_relu_12<DN_bus>bus_node_14:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    dpu_relu_6<DN_bus>bus_node_8:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    dpu_standard_3<DN_bus>bus_node_7:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    dpu_standard_9<DN_bus>bus_node_13:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    fused_aff_relu_1<DN_bus>bus_node_2:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_0<DN_bus>bus_node_2:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_11<DN_bus>bus_node_13:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_11<DN_bus>bus_node_14:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_16<DN_bus>alu_15:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_16<DN_bus>bus_node_17:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_19<DN_bus>alu_18:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_19<DN_bus>bus_node_20:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_5<DN_bus>bus_node_7:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    memory_5<DN_bus>bus_node_8:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        []
+    mesh_node_27<DN_bus>bus_node_22:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [161, 225]
+        - [225, 289]
+        - [289, 353]
+        - [353, 417]
+        - [417, 481]
+        - [481, 545]
+        - [545, 609]
+        - [609, 673]
+        - [673, 737]
+        - [737, 801]
+        - [801, 865]
+        - [865, 929]
+        - [929, 993]
+        - [993, 1057]
+        - [1057, 1121]
+        - [1121, 1185]
+        - [1185, 1249]
+        - [1249, 1313]
+        - [1413, 1477]
+        - [1648, 1712]
+    mesh_node_27<unidirectional_tile_p2p>crossbar_24:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [294, 418]
+        - [422, 546]
+        - [607, 637]
+        - [806, 930]
+        - [930, 960]
+        - [960, 1084]
+    mesh_node_27<unidirectional_tile_p2p>crossbar_26:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [550, 674]
+        - [678, 802]
+        - [1084, 1208]
+        - [1208, 1238]
+        - [1238, 1362]
+        - [1443, 1473]
+    tile_post_processing_23<unidirectional_tile_p2p>mesh_node_27:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [131, 161]
+        - [161, 191]
+        - [231, 261]
+        - [261, 291]
+        - [331, 361]
+        - [361, 391]
+        - [431, 461]
+        - [461, 491]
+        - [577, 607]
+        - [782, 812]
+        - [1105, 1135]
+        - [1135, 1165]
+    tile_post_processing_25<unidirectional_tile_p2p>mesh_node_27:
+      static_energy: 0.1
+      dynamic_energy: 0.1
+      gatable: false
+      active_cycles:
+        - [131, 161]
+        - [161, 191]
+        - [231, 261]
+        - [261, 291]
+        - [331, 361]
+        - [361, 391]
+        - [431, 461]
+        - [461, 491]
+        - [833, 863]
+        - [1383, 1413]
+        - [1413, 1443]
+        - [1618, 1648]

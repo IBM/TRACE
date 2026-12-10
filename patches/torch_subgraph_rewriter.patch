@@ -1,0 +1,10 @@
+--- a/torch/fx/subgraph_rewriter.py
++++ b/torch/fx/subgraph_rewriter.py
+@@ -382,7 +382,7 @@ def _replace_pattern(
+             # If there are multiple user nodes, we need to find the first user node
+             # in the current execution order of the `original_graph`
+             for n in original_graph.nodes:
+-                if n in user_nodes:
++                if n in user_nodes and not n in match.nodes_map.values():
+                     first_user_node = n
+                     break

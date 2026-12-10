@@ -1,0 +1,37 @@
+default_ops: # Fundemental hardware element that can perform 1 or more implementations
+  default_op:
+    type: null # Implementation this op performs
+    tags: [] # Tags that can be used as hints by TRACE to control how an op is used
+    width: 1000000000 # Width of op. Not used yet.
+    base_latency: 0 # Latency of op. Overridden by latency_lambda if it exists
+    pipeline_latency: 0 # Latency of a pipeline stage. Not used yet, assumed 1.
+    pipeline_stages: 0 # Number of pipeline stages. Used to determine when the following job can start
+    static_energy: 0.0 # Static energy of op
+    dynamic_energy: 0.0 # Dynamic energy of op
+    area: 0.0 # Area of op
+    stationary: false # Stationary indicates that only one job can be assigned to this op. Used primarily for AIMC operations
+    gatable: false # Can be power gated
+    staging: false # Indicates that the op needs the entire input before operating, ignorning pipelining
+    latency_lambda: "" # A python lambda that overrides base_latency
+    transformations: {} # Transformations that are applied to jobs mapped to this ops
+default_interconnects: # Interconnect hardware elements that can perform transfer jobs
+  default_interconnect:
+    type: p2p # Indicates the type of interconnect this is. Options: [bus, p2p]. This field may be obsolete after the update to the system construction
+    dir: DUAL # Indicates how data moves on this interconnect. Options: [UNI, BI (mutually exclusive in both directions), DUAL (simultaneous in both directions)]
+    width: 1000000000 # Width if interconnect. Impacts latency of transfer jobs
+    base_latency: 0 # Latency of transfer job. Overridden by latency_lambda if it exists
+    latency_lambda: "" # A python lambda that overrides base_latency
+    pipeline_stages: 0 # Number of pipeline stages. Used to determine when the following job can start
+    stage: true # If stage is true, chained interconnects need separate transfer jobs. Else, one transfer job for chained inteconnects
+    dynamic_energy: 0.0 # Dynamic energy of interconnect
+    static_energy: 0.0 # Static energy of interconnect
+    gatable: false # Can be power gated
+    following_edge_type: UNSPECIFIED # Indeicates the type of edge that must follow this transfer job. Options [UNSPECIFIED, ATOMIC, SYNCHRONOUS]
+    report_category: uncategorized # Category under which to place the interconnect in the performance file
+default_nodes: # Hardware element that can contain other nodes with connections between them, and can perform ops
+  default_node:
+    vertices: {} # List of sub nodes within this node
+    edges: [] # List of edges between this node's sub nodes
+    ops: [] # List of ops this node can perform
+    latency_lambda: "" # Not sure what this does??
+    channels: 1 # Number of outputs an node can hold before blocking

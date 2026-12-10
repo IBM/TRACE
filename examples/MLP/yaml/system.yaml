@@ -1,0 +1,296 @@
+---
+use_system_defaults: True
+# Ops and their implementations that can be performed by elements in the system
+implementations:
+  blackbox:
+    - blackbox
+  add:
+    - aten::add
+  div:
+    - aten::div
+  relu:
+    - aten::relu
+  vmm:
+    - trace_ops::dense_layer
+  max:
+    - aten::max
+  affine:
+    - trace_ops::affine
+  max_pool:
+    - aten::max_pool1d
+    - aten::max_pool2d
+  dram_read:
+    - trace_ops::global_IN
+  dram_write:
+    - trace_ops::global_OUT
+
+ops:
+  alu_add:
+    type: add
+    width: 5
+    base_latency: 5
+    pipeline_stages: 1
+  alu_div:
+    type: div
+    width: 5
+    base_latency: 5
+    pipeline_stages: 1
+  dpu_relu:
+    type: relu
+    tags:
+      - digital
+    width: 5
+    base_latency: 15
+    pipeline_latency: 3
+    pipeline_stages: 1
+  dpu_max:
+    type: max
+    tags:
+      - digital
+      - instant
+    width: 5
+    base_latency: 15
+    pipeline_latency: 3
+    pipeline_stages: 1
+  tile_relu:
+    type: relu
+    tags:
+      - analog
+      - instant
+    width: 512
+    pipeline_stages: 1
+  tile_affine:
+    type: affine
+    width: 512
+    base_latency: 15
+    pipeline_latency: 3
+    pipeline_stages: 1
+  fused_aff_relu:
+    type: blackbox
+    width: 512
+    base_latency: 15
+    pipeline_stages: 1
+    transformations:
+      blackbox:
+        subgraph: yaml/fused_aff_relu.yaml
+  tile_vmm:
+    type: vmm
+    tags:
+      - analog
+    width: 10
+    base_latency: 100
+    pipeline_latency: 20
+    transformations:
+      mm_to_vmm:
+        no_arg: -1
+      split_tall_mm:
+        max_height: 10
+        add_op_name: alu_add
+      insert_affine_after_job:
+        job_name: tile_vmm
+        affine_op_name: tile_affine
+  dpu_vmm:
+    type: vmm
+    tags:
+      - digital
+    width: 32
+    base_latency: 100
+    pipeline_latency: 20
+    transformations:
+      split_tall_mm:
+        max_height: 5
+        add_op_name: alu_add
+      split_wide_mm:
+        max_width: 5
+        split_bias_act: True
+  scratchpad_access:
+    type: memory_op
+    width: 512
+    base_latency: 1
+    pipeline_stages: 1
+    static_energy: 0.0001
+
+interconnects:
+  unidirectional_tile_p2p:
+    type: p2p
+    dir: UNI
+    width: 512
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: true
+
+  bidirectional_tile_p2p:
+    type: p2p
+    dir: BI
+    width: 512
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: true
+
+  dual_directional_tile_p2p:
+    type: p2p
+    dir: DUAL
+    width: 512
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: true
+
+  DN_bus:
+    type: bus
+    width: 4
+    base_latency: 32
+    latency_lambda: |
+      result = int(interconnect.base_latency() // interconnect.width())
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: false
+
+  DN_bus_pass:
+    type: bus
+    width: 4
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: false
+
+  fabric_bus:
+    type: bus
+    width: 4
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: true
+
+  fabric_mesh:
+    type: mesh
+    width: 512
+    base_latency: 30
+    static_energy: 0.1
+    dynamic_energy: 0.1
+    stage: true
+
+nodes:
+  crossbar:
+    ops:
+      - tile_vmm
+
+  tile_post_processing:
+    ops:
+      - tile_relu
+      - tile_affine
+
+  dpu_standard:
+    ops:
+      - dpu_vmm
+
+  dpu_relu:
+    ops:
+      - dpu_relu
+  dpu_max:
+    ops:
+      - dpu_max
+
+  fused_aff_relu:
+    ops:
+      - fused_aff_relu
+
+  alu:
+    ops:
+      - alu_add
+      - alu_div
+
+  memory:
+    ops:
+      - scratchpad_access
+
+  bus_node:
+
+  mesh_node:
+
+
+  dpu_master:
+    vertices:
+      (0,1): dpu_standard
+      (1,1): dpu_max
+      (2,1): memory
+      (3,1): dpu_relu
+      (1,0): bus_node
+      (2,0): bus_node
+    edges:
+      - ((0,1),0)<DN_bus>((1,0),0)
+      - ((1,1),0)<DN_bus>((1,0),0)
+      - ((2,1),0)<DN_bus>((1,0),0)
+      - ((2,1),0)<DN_bus>((2,0),0)
+      - ((3,1),0)<DN_bus>((2,0),0)
+
+  rV:
+    vertices:
+      (0,1): memory
+      (1,1): fused_aff_relu
+      (1,0): bus_node
+    edges:
+      - ((0,1),0)<DN_bus>((1,0),0)
+      - ((1,1),0)<DN_bus>((1,0),0)
+
+  alu_master:
+    vertices:
+      (0,1): alu
+      (1,1): memory
+      (1,0): bus_node
+    edges:
+      - ((0,1),0)<DN_bus>((1,0),0)
+      - ((1,1),0)<DN_bus>((1,0),0)
+      - ((1,1),0)<DN_bus>((0,1),0)
+
+  tile_master:
+    vertices:
+      (0,0): tile_post_processing
+      (0,1): crossbar
+    edges:
+      - ((0,1),0)<unidirectional_tile_p2p>((0,0),0)
+
+  fabric0:
+    vertices:
+      (0,1): rV
+      (1,1): dpu_master
+      (2,1): dpu_master
+      (3,1): alu_master
+      (4,1): alu_master
+      (2,0): bus_node
+    edges:
+      - ((0,1),2)<DN_bus>((2,0),0)
+      - ((1,1),4)<DN_bus>((2,0),0)
+      - ((2,1),4)<DN_bus>((2,0),0)
+      - ((3,1),2)<DN_bus>((2,0),0)
+      - ((4,1),2)<DN_bus>((2,0),0)
+    latency_lambda: sum
+
+  fabric1:
+    vertices:
+      (0,1): tile_master
+      (2,1): tile_master
+      (1,0): mesh_node
+    edges:
+      - ((0,1),0)<unidirectional_tile_p2p>((1,0),0)
+      - ((2,1),0)<unidirectional_tile_p2p>((1,0),0)
+      - ((1,0),0)<unidirectional_tile_p2p>((0,1),1)
+      - ((1,0),0)<unidirectional_tile_p2p>((2,1),1)
+    latency_lambda: max
+
+  fabric_connection:
+    vertices:
+      (0,0): bus_node
+
+  system:
+    vertices:
+      (0,0): fabric0
+      (1,0): fabric_connection
+      (2,0): fabric1
+    edges:
+      - ((0,0),21)<DN_bus>((1,0),0)
+      - ((2,0),4)<DN_bus>((1,0),0)
+    latency_lambda: |
+      result = sum(latencies)
